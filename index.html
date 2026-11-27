@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171522">
+
+<title>To Elle, With Love</title>
+
+<!-- =========================================
+     GOOGLE FONTS
+========================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* =========================================
+   GENERAL SETTINGS
+========================================= */
+
+:root {
+  --ink: #342d38;
+  --gold: #98733d;
+  --button-bg: rgba(255, 247, 224, 0.95);
+  --button-text: #78562d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+
+/* =========================================
+   BODY & BACKGROUND
+========================================= */
+
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+
+  background-color: #171522;
+  color: var(--ink);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* FULL SCREEN BACKGROUND IMAGE */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  background-image: url("bg1.png");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   CENTERED LETTER CONTAINER
+========================================= */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    max(18px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+
+/* =========================================
+   LETTER SETTINGS
+========================================= */
+
+.letter {
+  width: min(100%, 590px);
+
+  height: 88vh;
+  height: 88dvh;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  /* HIDE SCROLLBAR */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  padding:
+    clamp(27px, 6vw, 48px)
+    clamp(23px, 6vw, 52px);
+
+  /* TRANSPARENT BACKGROUND */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  text-align: left;
+  scroll-behavior: smooth;
+
+  /* =====================================
+     CHANGE LETTER FONT HERE
+     Current font: Dancing Script
+  ===================================== */
+
+  font-family: 'Dancing Script', cursive;
+}
+
+.letter::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* =========================================
+   LETTER PARAGRAPHS
+========================================= */
+
+.letter p {
+  margin: 0 0 1.12em;
+
+  font-family: 'Dancing Script', cursive;
+
+  font-size: clamp(21px, 5.5vw, 25px);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+
+  color: var(--ink);
+}
+
+/* SALUTATION */
+
+.salutation {
+  font-weight: 700;
+  margin-bottom: 1.5em !important;
+}
+
+/* CLOSING */
+
+.closing {
+  margin-top: 1.7em !important;
+  margin-bottom: .35em !important;
+}
+
+
+/* =========================================
+   SIGNATURE
+========================================= */
+
+.signature {
+  display: block;
+
+  width: clamp(105px, 32vw, 145px);
+  height: auto;
+  max-height: 62px;
+
+  object-fit: contain;
+  object-position: left center;
+
+  margin: 0 0 4px -4px;
+}
+
+
+/* =========================================
+   FLOATING MUSIC INVITATION
+========================================= */
+
+.music-prompt {
+  position: fixed;
+
+  /* FIXED AT BOTTOM CENTER */
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+
+  transform: translateX(-50%);
+
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+  width: max-content;
+
+  /* FLOAT UNTIL TAPPED */
+  animation: gentleFloat 2.4s ease-in-out infinite;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   TAP! LABEL
+========================================= */
+
+.tap-label {
+  font-family: 'Dancing Script', cursive;
+
+  font-size: 29px;
+  font-weight: 700;
+
+  color: var(--button-text);
+
+  letter-spacing: 1px;
+
+  text-shadow:
+    0 1px 1px rgba(255,255,255,0.8),
+    0 2px 5px rgba(100,70,30,0.15);
+
+  user-select: none;
+  pointer-events: none;
+}
+
+
+/* =========================================
+   CIRCULAR MUSIC BUTTON
+========================================= */
+
+.music-button {
+  width: 76px;
+  height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  border: 2px solid rgba(143, 105, 48, 0.8);
+
+  background: var(--button-bg);
+
+  color: var(--button-text);
+
+  box-shadow:
+    0 4px 14px rgba(70, 45, 15, 0.22),
+    inset 0 0 9px rgba(255, 255, 255, 0.8);
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* MUSIC NOTE */
+
+.music-icon {
+  font-family: 'Dancing Script', cursive;
+
+  font-size: 34px;
+  font-weight: 700;
+
+  line-height: 1;
+}
+
+/* BUTTON PRESS EFFECT */
+
+.music-button:active {
+  transform: scale(0.92);
+}
+
+
+/* =========================================
+   GENTLE FLOATING ANIMATION
+========================================= */
+
+@keyframes gentleFloat {
+
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, -12px);
+  }
+
+}
+
+
+/* =========================================
+   FALLING & FADE ANIMATION
+   DURATION: 2 SECONDS
+========================================= */
+
+.music-prompt.falling {
+  animation: fallAway 2s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes fallAway {
+
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, 120vh);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+}
+
+
+/* =========================================
+   IPHONE / MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 430px) {
+
+  .stage {
+    padding:
+      max(13px, env(safe-area-inset-top))
+      max(13px, env(safe-area-inset-right))
+      max(13px, env(safe-area-inset-bottom))
+      max(13px, env(safe-area-inset-left));
+  }
+
+  .letter {
+    width: 100%;
+
+    height: 90vh;
+    height: 90dvh;
+
+    padding: 27px 23px 32px;
+  }
+
+  .letter p {
+    font-size: 23px;
+    line-height: 1.48;
+  }
+
+}
+
+
+/* =========================================
+   SHORT SCREEN OPTIMIZATION
+========================================= */
+
+@media (max-height: 650px) {
+
+  .letter {
+    height: 92vh;
+    height: 92dvh;
+
+    padding-top: 22px;
+    padding-bottom: 24px;
+  }
+
+  .letter p {
+    line-height: 1.4;
+  }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .music-prompt {
+    animation: none;
+  }
+
+  .music-prompt.falling {
+    animation: fallAway 2s ease-in forwards;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     BACKGROUND IMAGE
+========================================= -->
+
+<div class="background" aria-hidden="true"></div>
+
+
+<!-- =========================================
+     BACKGROUND MUSIC
+     NO AUTOMATIC PLAYBACK
+========================================= -->
+
+<audio
+  id="bgMusic"
+  src="bgmusic.mp3"
+  loop
+  preload="auto">
+</audio>
+
+
+<!-- =========================================
+     FLOATING MUSIC INVITATION
+========================================= -->
+
+<div class="music-prompt" id="musicPrompt">
+
+  <!-- TAP LABEL -->
+
+  <div class="tap-label">
+    TAP!
+  </div>
+
+
+  <!-- CIRCULAR MUSIC BUTTON -->
+
+  <button
+    class="music-button"
+    id="musicButton"
+    type="button"
+    aria-label="Tap to play background music">
+
+    <span class="music-icon">♫</span>
+
+  </button>
+
+</div>
+
+
+<!-- =========================================
+     LETTER CONTENT
+========================================= -->
+
+<main class="stage">
+
+<article class="letter" aria-label="A letter to Elle">
+
+
+<!-- SALUTATION -->
+
+<p class="salutation">
+To my dearest girlfriend, the love of my life, Elle,
+</p>
+
+
+<!-- PARAGRAPH 1 -->
+
+<p>
+I hardly know where to begin. There's so much I'd like to tell you, so many things I wish I could put into words, yet somehow, I find myself struggling to find the right ones. Still, I wanted to write you this letter, even if it only manages to capture a fraction of what I feel for you, a fraction of the things I'm able to put into words, of how much you mean to me, how much I'm grateful for, and how much I love you.
+</p>
+
+
+<!-- PARAGRAPH 2 -->
+
+<p>
+I hope you know how much I adore you, not only for the big things, but for all the little things that make you who you are. Your quirks, your laughter, your way of seeing things, and all the things you might not even notice about yourself. They're all little reasons I find myself loving you more and more each day.
+</p>
+
+
+<!-- PARAGRAPH 3 -->
+
+<p>
+I often find myself thinking about how fortunate I am to have you in my life. Out of all the people in this world, somehow, I get to know you, love you, and call you mine, call you my girlfriend, my future wife. Even with miles between us, with the sea separating our shores, I never find myself any less grateful that it's you I get to love. Distance may keep us apart, but it has never made what I feel for you any less genuine, I love you, Elle, and I hope you know how much having you in my life means to me. You're someone I want beside me through all that life has to offer, through its highs and lows, its quiet days and its difficult ones. I don't just want to be there for the only the beautiful moments. I want to be there especially when things get difficult, when the days feel a little heavier, when you need someone to lean on, or even when you don't quite know what to say. I may not be that much but I want to be someone you can count on, someone who will listen, understand, and remind you that you don't have to face everything alone. I want to share in your happiness and in your sorrows too, support you through your struggles, and be part of all the little things that make up your life.
+</p>
+
+
+<!-- PARAGRAPH 4 -->
+
+<p>
+There's still so much ahead of us, so many stories left to tell and memories waiting to be made. I look forward to the day when the distance is no longer something we have to think about, when seeing you doesn't have to be something we plan around, when the shores no longer separate us. Until then, I look forward to discovering more of you as the days, months, and years go by, and I hope that wherever life takes us, we continue to find our way into each other's days.
+</p>
+
+
+<!-- PARAGRAPH 5 -->
+
+<p>
+I hope you know how dearly I hold you in my heart, Elle. I may not always find the most beautiful ways to express it, or may even fall short when I try, but please know that everything I say comes from a place of genuine love and affection. There are so many things I adore about you, and I hope that, in my own little ways, I never stop making you feel just how special you are to me.
+</p>
+
+
+<!-- PARAGRAPH 6 -->
+
+<p>
+I wish I could find the perfect words to tell you everything you deserve, but perhaps some things are simply too wonderful to be contained in a letter. So, for now, I hope these words are enough to remind you that you are deeply loved, endlessly appreciated, and always someone I hold close to my heart.
+</p>
+
+
+<!-- FINAL MESSAGE -->
+
+<p class="closing">
+I love you, Elle. More than this letter could ever say.
+</p>
+
+
+<!-- SIGN-OFF -->
+
+<p class="closing">
+Always yours, Thim.
+</p>
+
+
+<!-- YOUR SIGNATURE IMAGE -->
+
+<img
+  class="signature"
+  src="sig.png"
+  alt="Thim's signature">
+
+
+</article>
+
+</main>
+
+
+<!-- =========================================
+     MUSIC BUTTON SCRIPT
+========================================= -->
+
+<script>
+
+const music = document.getElementById("bgMusic");
+
+const musicButton = document.getElementById("musicButton");
+
+const musicPrompt = document.getElementById("musicPrompt");
+
+let musicStarted = false;
+
+
+/* =========================================
+   PLAY MUSIC AFTER BUTTON TAP
+========================================= */
+
+musicButton.addEventListener("click", async function () {
+
+  // PREVENT REPEATED CLICKS
+
+  if (musicStarted) return;
+
+  musicButton.disabled = true;
+
+
+  try {
+
+    // START BACKGROUND MUSIC
+
+    await music.play();
+
+    musicStarted = true;
+
+
+    // START THE TWO-SECOND FALLING ANIMATION
+
+    musicPrompt.classList.add("falling");
+
+
+    // REMOVE THE ENTIRE INVITATION AFTER 2 SECONDS
+
+    setTimeout(() => {
+
+      musicPrompt.remove();
+
+    }, 2000);
+
+
+  } catch (error) {
+
+    // ALLOW ANOTHER ATTEMPT IF MUSIC FAILS
+
+    musicButton.disabled = false;
+
+    console.error("Music could not be played:", error);
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
